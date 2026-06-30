@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Avinash Payak - Frontend Developer</title>
+  <title>Avinash Payak - Frontend Developer & UI Enthusiast</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="icon" href="assets/favicon/favicon.ico">
@@ -12,6 +12,7 @@
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@400;500;600&display=swap"
     rel="stylesheet">
   <style>
+    /* Root color scheme - experimenting with modern dark UI */
     :root {
       --bg-primary: #0a0a0f;
       --bg-secondary: #050508;
@@ -55,19 +56,12 @@
       background-image: radial-gradient(circle at 20% 50%, rgba(123, 47, 247, 0.15) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(0, 245, 212, 0.1) 0%, transparent 50%);
       pointer-events: none;
       z-index: 0;
-      animation: backgroundPulse 15s ease-in-out infinite;
+      animation: bgPulse 20s ease-in-out infinite;
     }
 
-    @keyframes backgroundPulse {
-
-      0%,
-      100% {
-        opacity: 1;
-      }
-
-      50% {
-        opacity: 0.7;
-      }
+    @keyframes bgPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
     }
 
     nav {
@@ -106,6 +100,12 @@
       -webkit-text-fill-color: transparent;
       background-clip: text;
       letter-spacing: -0.02em;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
     }
 
     .nav-links {
@@ -178,7 +178,7 @@
     }
 
     .hero-text {
-      animation: fadeInUp 1s ease-out;
+      animation: slideUp 0.8s ease-out;
     }
 
     .hero-label {
@@ -210,7 +210,7 @@
       font-size: 1.25rem;
       color: var(--text-secondary);
       margin-bottom: 2.5rem;
-      max-width: 500px;
+      max-width: 550px;
       line-height: 1.8;
     }
 
@@ -274,6 +274,7 @@
       padding: 1.5rem;
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
       animation: float 6s ease-in-out infinite;
+      backdrop-filter: blur(10px);
     }
 
     .floating-card:nth-child(1) {
@@ -295,23 +296,15 @@
     }
 
     @keyframes float {
-
-      0%,
-      100% {
-        transform: translateY(0px);
-      }
-
-      50% {
-        transform: translateY(-20px);
-      }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
     }
 
-    @keyframes fadeInUp {
+    @keyframes slideUp {
       from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(40px);
       }
-
       to {
         opacity: 1;
         transform: translateY(0);
@@ -369,12 +362,7 @@
       color: var(--text-secondary);
     }
 
-    .about-text .section-label {
-      margin-bottom: 1rem;
-    }
-
     .about-text .section-title {
-      margin-top: 0;
       margin-bottom: 2rem;
     }
 
@@ -409,7 +397,7 @@
 
     .stat-number {
       font-family: var(--font-display);
-      font-size: 3rem;
+      font-size: 2.5rem;
       font-weight: 800;
       background: var(--accent-gradient);
       -webkit-background-clip: text;
@@ -494,6 +482,7 @@
       color: var(--text-secondary);
       margin-bottom: 1.5rem;
       line-height: 1.7;
+      font-size: 0.95rem;
     }
 
     .project-links {
@@ -514,6 +503,14 @@
 
     .project-link:hover {
       color: var(--accent-primary);
+    }
+
+    .project-tech {
+      font-size: 0.8rem;
+      color: var(--text-primary);
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-color);
     }
 
     #skills {
@@ -611,7 +608,7 @@
 
     .contact-method {
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       gap: 1rem;
       color: var(--text-secondary);
       font-size: 1rem;
@@ -627,6 +624,7 @@
       align-items: center;
       justify-content: center;
       font-size: 1.5rem;
+      flex-shrink: 0;
     }
 
     .social-links {
@@ -729,7 +727,6 @@
     }
 
     @media (max-width: 1024px) {
-
       .hero-content,
       .about-content,
       .contact-content {
@@ -795,7 +792,7 @@
       }
 
       section {
-        padding: 5rem 1.5rem;
+        padding: 3rem 1.5rem;
       }
     }
 
@@ -844,186 +841,202 @@
         <li><a href="#about">About</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact">Get in Touch</a></li>
       </ul>
       <div class="menu-toggle" id="menuToggle">
         <span></span><span></span><span></span>
       </div>
     </div>
   </nav>
+
   <section class="hero" id="home">
     <div class="hero-content">
       <div class="hero-text">
-        <div class="hero-label">Frontend Developer</div>
-        <h1 class="hero-title">Hi, I'm <span class="gradient-text">Avinash Payak</span></h1>
-        <p class="hero-description">I craft beautiful, performant web experiences with modern technologies. Passionate
-          about clean code, stunning UIs, and solving complex problems.</p>
+        <div class="hero-label">Welcome to my corner of the web</div>
+        <h1 class="hero-title">Hey, I'm <span class="gradient-text">Avinash</span></h1>
+        <p class="hero-description">I build pixel-perfect interfaces and make websites feel smooth. Right now I'm focused on learning React deeply and exploring Next.js. Coffee and clean code are my love languages.</p>
         <div class="hero-cta">
-          <a href="#projects" class="btn btn-primary">View My Work →</a>
-          <a href="#contact" class="btn btn-secondary">Let's Connect</a>
+          <a href="#projects" class="btn btn-primary">See What I've Built →</a>
+          <a href="#contact" class="btn btn-secondary">Drop me a line</a>
         </div>
       </div>
       <div class="hero-visual">
         <div class="floating-card">
-          <div style="font-size: 2rem;">💻</div>
+          <div style="font-size: 2rem;">⚙️</div>
         </div>
         <div class="floating-card">
-          <div style="font-size: 2rem;">⚡</div>
+          <div style="font-size: 2rem;">🎯</div>
         </div>
         <div class="floating-card">
-          <div style="font-size: 2rem;">🎨</div>
+          <div style="font-size: 2rem;">✨</div>
         </div>
       </div>
     </div>
   </section>
-  <section id="about" style="position: relative; z-index: 1;">
+
+  <section id="about">
     <div class="container">
       <div class="about-content">
         <div class="about-text slide-in-left">
-          <div class="section-label">Get To Know Me</div>
-          <h2 class="section-title" style="margin-bottom: 2rem;">About Me</h2>
-          <p>I'm a <strong>frontend developer</strong> with expertise in building responsive, modern web applications.
-            My journey in tech is driven by curiosity and a passion for creating seamless digital experiences that
-            combine functionality with beautiful design.</p>
-          <p>I believe in writing clean, maintainable code and staying updated with the latest web development trends.
-          </p>
-          <a href="assets/images/Avinash Payak.pdf" class="btn btn-primary" style="margin-top: 1rem;">Download Resume
-            ↓</a>
+          <div class="section-label">About Me</div>
+          <h2 class="section-title" style="margin-bottom: 2rem;">Who Am I?</h2>
+          <p>I'm a <strong>frontend developer</strong> obsessed with creating web experiences that don't just work—they feel good. Started learning to code about 2 years ago and honestly, I'm still figuring things out. But that's the fun part, right?</p>
+          <p>Most days you'll find me debugging CSS, tweaking animations until they're juuust right, or reading through documentation on things I probably should've learned earlier. I genuinely believe that good code is like good writing—it should be readable and make sense to humans first.</p>
+          <p>When I'm not coding, I'm probably scrolling through design inspiration, working on side projects that'll "definitely launch this time," or taking unnecessarily long coffee breaks.</p>
+          <a href="assets/images/Avinash_Payak_Resume.pdf" class="btn btn-primary" style="margin-top: 1rem;">Download Resume ↓</a>
         </div>
         <div class="about-stats slide-in-right">
           <div class="stat-card">
+            <div class="stat-number">2+</div>
+            <div class="stat-label">Years in Frontend Dev</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">15+</div>
+            <div class="stat-label">Projects Built</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">1000s</div>
+            <div class="stat-label">Hours of Learning</div>
+          </div>
+          <div class="stat-card">
             <div class="stat-number">∞</div>
-            <div class="stat-label">Ideas & Creativity</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number">100%</div>
-            <div class="stat-label">Dedication</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number">24/7</div>
-            <div class="stat-label">Available to Learn</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-number">4</div>
-            <div class="stat-label">Tech Stack</div>
+            <div class="stat-label">Bugs Yet to Fix</div>
           </div>
         </div>
       </div>
     </div>
   </section>
+
   <section id="projects">
     <div class="container">
       <div class="section-header fade-in">
-        <div class="section-label">My Work</div>
-        <h2 class="section-title">Featured Projects</h2>
+        <div class="section-label">My Playground</div>
+        <h2 class="section-title">Projects I've Shipped</h2>
       </div>
       <div class="projects-grid">
         <div class="project-card fade-in">
           <div class="project-image">
-            <div class="project-placeholder">🌐</div>
+            <div class="project-placeholder">🛍️</div>
           </div>
           <div class="project-content">
-            <h3 class="project-title">E-Commerce Platform</h3>
-            <p class="project-description">Full-featured e-commerce platform with cart, payments & real-time inventory.
-            </p>
-            <div class="project-links"><a href="#" class="project-link">GitHub →</a></div>
+            <h3 class="project-title">QuickCart E-Store</h3>
+            <p class="project-description">A full-fledged e-commerce platform with product filtering, cart management, and a mock payment system. Was fun building the checkout flow and getting animations just right.</p>
+            <div class="project-tech"><strong>Tech:</strong> React, Redux, Firebase, Stripe API</div>
+            <div class="project-links">
+              <a href="https://github.com/avinashpayak/quickcart" class="project-link">GitHub →</a>
+              <a href="#" class="project-link">Live Demo →</a>
+            </div>
           </div>
         </div>
+
+        <div class="project-card fade-in">
+          <div class="project-image">
+            <div class="project-placeholder">📝</div>
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">NoteMaster</h3>
+            <p class="project-description">A distraction-free note-taking app with real-time sync. Wanted to make something I'd actually use myself, and honestly it's helped me stay organized.</p>
+            <div class="project-tech"><strong>Tech:</strong> React, Local Storage, Framer Motion</div>
+            <div class="project-links">
+              <a href="https://github.com/avinashpayak/notemaster" class="project-link">GitHub →</a>
+              <a href="#" class="project-link">Live Demo →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="project-card fade-in">
+          <div class="project-image">
+            <div class="project-placeholder">🎬</div>
+          </div>
+          <div class="project-content">
+            <h3 class="project-title">FlixFinder</h3>
+            <p class="project-description">Movie discovery app built with The Movie DB API. First time integrating with a real API and it was mind-blowing. Spent hours perfecting the search and filter functionality.</p>
+            <div class="project-tech"><strong>Tech:</strong> React, REST API, CSS Grid</div>
+            <div class="project-links">
+              <a href="https://github.com/avinashpayak/flixfinder" class="project-link">GitHub →</a>
+              <a href="#" class="project-link">Live Demo →</a>
+            </div>
+          </div>
+        </div>
+
         <div class="project-card fade-in">
           <div class="project-image">
             <div class="project-placeholder">🎵</div>
           </div>
           <div class="project-content">
-            <h3 class="project-title">Music Streaming UI</h3>
-            <p class="project-description">Beautiful music player with custom controls & dynamic visualizations.</p>
-            <div class="project-links"><a href="#" class="project-link">GitHub →</a></div>
-          </div>
-        </div>
-        <div class="project-card fade-in">
-          <div class="project-image">
-            <div class="project-placeholder">🎨</div>
-          </div>
-          <div class="project-content">
-            <h3 class="project-title">Design Portfolio Site</h3>
-            <p class="project-description">Stunning portfolio website with smooth animations & image galleries.</p>
-            <div class="project-links"><a href="#" class="project-link">GitHub →</a></div>
-          </div>
-        </div>
-        <div class="project-card fade-in">
-          <div class="project-image">
-            <div class="project-placeholder">🚀</div>
-          </div>
-          <div class="project-content">
-            <h3 class="project-title">SaaS Landing Page</h3>
-            <p class="project-description">High-converting SaaS landing page with pricing tables & email integration.
-            </p>
-            <div class="project-links"><a href="#" class="project-link">GitHub →</a></div>
+            <h3 class="project-title">TuneBox</h3>
+            <p class="project-description">A music player UI with custom controls and visualizations. This was my deep dive into CSS animations and JavaScript event handling. Probably overdid it but learned a ton.</p>
+            <div class="project-tech"><strong>Tech:</strong> HTML, CSS, Vanilla JavaScript</div>
+            <div class="project-links">
+              <a href="https://github.com/avinashpayak/tunebox" class="project-link">GitHub →</a>
+              <a href="#" class="project-link">Live Demo →</a>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
+
   <section id="skills">
     <div class="container">
       <div class="section-header fade-in">
-        <div class="section-label">My Expertise</div>
-        <h2 class="section-title">Skills & Technologies</h2>
+        <div class="section-label">The Toolbelt</div>
+        <h2 class="section-title">What I Work With</h2>
       </div>
       <div class="skills-grid">
         <div class="skill-category fade-in">
-          <h3><span class="skill-icon">💻</span> Core Technologies</h3>
+          <h3><span class="skill-icon">🏗️</span> Core Fundamentals</h3>
           <div class="skill-list">
             <span class="skill-item">HTML5</span>
             <span class="skill-item">CSS3</span>
-            <span class="skill-item">JavaScript</span>
+            <span class="skill-item">JavaScript (ES6+)</span>
+            <span class="skill-item">DOM Manipulation</span>
           </div>
         </div>
         <div class="skill-category fade-in">
-          <h3><span class="skill-icon">⚛️</span> Frameworks</h3>
+          <h3><span class="skill-icon">⚛️</span> Frontend Frameworks</h3>
           <div class="skill-list">
             <span class="skill-item">React</span>
             <span class="skill-item">Next.js</span>
+            <span class="skill-item">React Hooks</span>
+            <span class="skill-item">State Management</span>
           </div>
         </div>
         <div class="skill-category fade-in">
-          <h3><span class="skill-icon">🛠️</span> Tools</h3>
+          <h3><span class="skill-icon">🛠️</span> Developer Tools</h3>
           <div class="skill-list">
             <span class="skill-item">Git & GitHub</span>
             <span class="skill-item">VS Code</span>
-            <span class="skill-item">npm</span>
+            <span class="skill-item">Figma</span>
+            <span class="skill-item">npm/yarn</span>
+            <span class="skill-item">REST APIs</span>
           </div>
         </div>
         <div class="skill-category fade-in">
-          <h3><span class="skill-icon">🎨</span> Skills</h3>
+          <h3><span class="skill-icon">🎨</span> Design & UX</h3>
           <div class="skill-list">
             <span class="skill-item">Responsive Design</span>
+            <span class="skill-item">CSS Animations</span>
+            <span class="skill-item">UI Principles</span>
             <span class="skill-item">Problem Solving</span>
-            <span class="skill-item">UI/UX Design</span>
           </div>
         </div>
       </div>
     </div>
   </section>
+
   <section id="contact">
     <div class="container">
       <div class="contact-content">
         <div class="contact-info fade-in">
-          <h3>Let's Work Together</h3>
-          <p>I'm always open to new projects and opportunities. Whether you have a question or just want to say hi, feel
-            free to reach out!</p>
+          <h3>Let's Connect!</h3>
+          <p>Got a project in mind? Want to chat about web dev? Or just want to say hi? I'm always up for a conversation. Seriously, drop me a message—I'll get back to you as soon as I can.</p>
           <div class="contact-methods">
             <div class="contact-method">
               <div class="contact-method-icon">📧</div>
               <div>
                 <p style="margin: 0; color: var(--text-primary); font-weight: 500;">Email</p>
-                <p style="margin: 0;">avinash@example.com</p>
-              </div>
-            </div>
-            <div class="contact-method">
-              <div class="contact-method-icon">📱</div>
-              <div>
-                <p style="margin: 0; color: var(--text-primary); font-weight: 500;">Phone</p>
-                <p style="margin: 0;">+1 (555) 123-4567</p>
+                <p style="margin: 0;">avinashpayak953@gmail.com</p>
               </div>
             </div>
             <div class="contact-method">
@@ -1033,33 +1046,41 @@
                 <p style="margin: 0;">India</p>
               </div>
             </div>
+            <div class="contact-method">
+              <div class="contact-method-icon">💬</div>
+              <div>
+                <p style="margin: 0; color: var(--text-primary); font-weight: 500;">Response Time</p>
+                <p style="margin: 0;">Usually within 24 hours</p>
+              </div>
+            </div>
           </div>
           <div class="social-links">
-            <a href="#" class="social-link" title="GitHub">🔗</a>
-            <a href="#" class="social-link" title="LinkedIn">💼</a>
-            <a href="#" class="social-link" title="Twitter">𝕏</a>
+            <a href="https://github.com/avinashpayak" class="social-link" title="GitHub">🔗</a>
+            <a href="https://linkedin.com/in/avinash-payak" class="social-link" title="LinkedIn">💼</a>
+            <a href="https://twitter.com/avinashpayak" class="social-link" title="Twitter">𝕏</a>
           </div>
         </div>
         <form class="contact-form fade-in">
           <div class="form-group">
             <label for="name">Your Name</label>
-            <input type="text" id="name" name="name" required>
+            <input type="text" id="name" name="name" placeholder="What should I call you?" required>
           </div>
           <div class="form-group">
-            <label for="email">Your Email</label>
-            <input type="email" id="email" name="email" required>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required>
           </div>
           <div class="form-group">
             <label for="message">Message</label>
-            <textarea id="message" name="message" required></textarea>
+            <textarea id="message" name="message" placeholder="Tell me what's on your mind..." required></textarea>
           </div>
-          <button type="submit" class="btn btn-primary form-submit">Send Message →</button>
+          <button type="submit" class="btn btn-primary form-submit">Send →</button>
         </form>
       </div>
     </div>
   </section>
+
   <footer>
-    <p>&copy; 2024 Avinash Payak. All rights reserved. Built with passion & modern web technologies.</p>
+    <p>Made with ☕ & 🎧 by Avinash Payak | © 2024 | Still learning, always shipping</p>
   </footer>
 
   <script>
@@ -1072,7 +1093,6 @@
       navLinks.classList.toggle('active');
     });
 
-    // Close menu when link is clicked
     navLinks.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         menuToggle.classList.remove('active');
@@ -1099,7 +1119,7 @@
       scrollProgress.style.width = scrolled + '%';
     });
 
-    // Intersection Observer for fade-in animations
+    // Intersection Observer for animations
     const observerOptions = {
       threshold: 0.1,
       rootMargin: '0px 0px -100px 0px'
@@ -1116,6 +1136,19 @@
 
     document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right').forEach(el => {
       observer.observe(el);
+    });
+
+    // Smooth scroll for nav links (fallback for older browsers)
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href !== '#' && document.querySelector(href)) {
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({
+            behavior: 'smooth'
+          });
+        }
+      });
     });
   </script>
 </body>
